@@ -1,0 +1,367 @@
+/* =========================================================
+   Product Gallery Slider for WooCommerce - Frontend Styles
+   ========================================================= */
+
+.pgs-woo-gallery {
+	--pgs-thumb-size: 80px;
+	--pgs-gap: 10px;
+	--pgs-accent: #333;
+	--pgs-border: #e2e2e2;
+
+	display: flex;
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	gap: var(--pgs-gap);
+	position: relative;
+}
+
+.pgs-woo-gallery * {
+	box-sizing: border-box;
+}
+
+.pgs-main-wrap {
+	flex: 1 1 auto;
+	min-width: 0;
+	position: relative;
+}
+
+.pgs-main-swiper {
+	width: 100%;
+	border-radius: 6px;
+	overflow: hidden;
+	background: #fff;
+}
+
+.pgs-main-swiper .swiper-slide {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #fff;
+}
+
+.pgs-main-image,
+.pgs-main-swiper img {
+	width: 100%;
+	height: auto;
+	display: block;
+	object-fit: contain;
+	max-height: 640px;
+	margin: 0 auto;
+}
+
+.pgs-woo-gallery .swiper-button-next,
+.pgs-woo-gallery .swiper-button-prev {
+	::slotted(svg),
+	svg {
+		height: 17px;
+		width: 17px;
+		object-fit: contain;
+		transform-origin: center;
+		fill: currentColor;
+		pointer-events: none;
+	}
+}
+
+.pgs-main-swiper .swiper-button-next,
+.pgs-main-swiper .swiper-button-prev {
+	color: var(--pgs-accent);
+	background: #fff;
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	border: 1px solid rgba(0, 0, 0, 0.08);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+	transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.pgs-main-swiper .swiper-button-next:hover,
+.pgs-main-swiper .swiper-button-prev:hover {
+	background: var(--pgs-accent);
+	color: #fff;
+	transform: scale(1.06);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.pgs-main-swiper .swiper-button-disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+
+.pgs-main-swiper .swiper-pagination-bullet {
+	background: #bbb;
+	opacity: 0.9;
+}
+
+.pgs-main-swiper .swiper-pagination-bullet-active {
+	background: var(--pgs-accent);
+}
+
+/* ---------- Thumbnails (base) ---------- */
+
+.pgs-thumbs-wrap {
+	flex: 0 0 auto;
+}
+
+.pgs-thumb-swiper {
+	width: 100%;
+	height: 100%;
+	position: relative;
+}
+
+.pgs-thumb-slide {
+	height: var(--pgs-thumb-size) !important;
+	cursor: pointer;
+	border-radius: 4px;
+	overflow: hidden;
+	border: 2px solid transparent;
+	opacity: 0.7;
+	transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.pgs-thumb-slide:hover {
+	opacity: 1;
+}
+
+.pgs-thumb-slide.swiper-slide-thumb-active {
+	opacity: 1;
+	border-color: var(--pgs-accent);
+}
+
+.pgs-thumb-image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.pgs-thumb-swiper .swiper-button-next,
+.pgs-thumb-swiper .swiper-button-prev {
+	color: var(--pgs-accent);
+	background: #fff;
+	border: 1px solid rgba(0, 0, 0, 0.08);
+	border-radius: 50%;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+	transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.pgs-thumb-swiper .swiper-button-next:hover,
+.pgs-thumb-swiper .swiper-button-prev:hover {
+	background: var(--pgs-accent);
+	color: #fff;
+	transform: scale(1.08);
+}
+
+.pgs-thumb-swiper .swiper-button-disabled {
+	opacity: 0.3;
+	cursor: default;
+}
+
+/* =========================================================
+   LAYOUT: normal (no thumbs) -> single column already handled
+   ========================================================= */
+.pgs-layout-normal {
+	display: block;
+}
+
+/* =========================================================
+   LAYOUT: thumb-left / thumb-right  -> row layout
+   ========================================================= */
+.pgs-layout-thumb-left,
+.pgs-layout-thumb-right {
+	flex-direction: row;
+	align-items: flex-start;
+}
+
+.pgs-layout-thumb-left .pgs-thumbs-wrap,
+.pgs-layout-thumb-right .pgs-thumbs-wrap {
+	width: var(--pgs-thumb-size);
+}
+
+.pgs-layout-thumb-left .pgs-thumb-swiper,
+.pgs-layout-thumb-right .pgs-thumb-swiper {
+	height: 480px; /* fallback; JS aligns to main image height */
+	padding: 34px 0;
+}
+
+.pgs-layout-thumb-left .pgs-thumb-slide,
+.pgs-layout-thumb-right .pgs-thumb-slide {
+	width: var(--pgs-thumb-size) !important;
+	margin-bottom: var(--pgs-gap);
+}
+
+.pgs-layout-thumb-left {
+	flex-direction: row;
+}
+.pgs-layout-thumb-left .pgs-thumbs-wrap {
+	order: 1;
+}
+.pgs-layout-thumb-left .pgs-main-wrap {
+	order: 2;
+}
+
+.pgs-layout-thumb-right .pgs-main-wrap {
+	order: 1;
+}
+.pgs-layout-thumb-right .pgs-thumbs-wrap {
+	order: 2;
+}
+
+.pgs-layout-thumb-left .pgs-thumb-swiper .swiper-button-next,
+.pgs-layout-thumb-right .pgs-thumb-swiper .swiper-button-next {
+	top: auto;
+	bottom: 2px;
+	left: 50%;
+	transform: rotate(90deg) translateX(50%);
+	transform-origin: center;
+	width: 28px;
+	height: 28px;
+}
+.pgs-layout-thumb-left .pgs-thumb-swiper .swiper-button-next:hover,
+.pgs-layout-thumb-right .pgs-thumb-swiper .swiper-button-next:hover {
+	transform: rotate(90deg) translateX(50%) scale(1.08);
+}
+.pgs-layout-thumb-left .pgs-thumb-swiper .swiper-button-prev,
+.pgs-layout-thumb-right .pgs-thumb-swiper .swiper-button-prev {
+	top: 2px;
+	bottom: auto;
+	left: 50%;
+	transform: rotate(90deg) translateX(-50%);
+	transform-origin: center;
+	width: 28px;
+	height: 28px;
+}
+.pgs-layout-thumb-left .pgs-thumb-swiper .swiper-button-prev:hover,
+.pgs-layout-thumb-right .pgs-thumb-swiper .swiper-button-prev:hover {
+	transform: rotate(90deg) translateX(-50%) scale(1.08);
+}
+
+/* =========================================================
+   LAYOUT: thumb-top / thumb-bottom -> column layout
+   ========================================================= */
+.pgs-layout-thumb-top,
+.pgs-layout-thumb-bottom {
+	flex-direction: column;
+}
+
+.pgs-layout-thumb-top .pgs-thumbs-wrap,
+.pgs-layout-thumb-bottom .pgs-thumbs-wrap {
+	width: 100%;
+	height: var(--pgs-thumb-size);
+}
+
+.pgs-layout-thumb-top .pgs-thumb-swiper,
+.pgs-layout-thumb-bottom .pgs-thumb-swiper {
+	width: 100%;
+	padding: 0 34px;
+}
+
+.pgs-layout-thumb-top .pgs-thumb-slide,
+.pgs-layout-thumb-bottom .pgs-thumb-slide {
+	margin-right: var(--pgs-gap);
+}
+
+.pgs-layout-thumb-top .pgs-thumbs-wrap {
+	order: 1;
+}
+.pgs-layout-thumb-top .pgs-main-wrap {
+	order: 2;
+}
+
+.pgs-layout-thumb-bottom .pgs-main-wrap {
+	order: 1;
+}
+.pgs-layout-thumb-bottom .pgs-thumbs-wrap {
+	order: 2;
+}
+
+.pgs-layout-thumb-top .pgs-thumb-swiper .swiper-button-next,
+.pgs-layout-thumb-top .pgs-thumb-swiper .swiper-button-prev,
+.pgs-layout-thumb-bottom .pgs-thumb-swiper .swiper-button-next,
+.pgs-layout-thumb-bottom .pgs-thumb-swiper .swiper-button-prev {
+	width: 28px;
+	height: 28px;
+	top: 50%;
+	margin-top: -14px;
+}
+.pgs-layout-thumb-top .pgs-thumb-swiper .swiper-button-prev,
+.pgs-layout-thumb-bottom .pgs-thumb-swiper .swiper-button-prev {
+	left: 0;
+}
+.pgs-layout-thumb-top .pgs-thumb-swiper .swiper-button-next,
+.pgs-layout-thumb-bottom .pgs-thumb-swiper .swiper-button-next {
+	right: 0;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* Tablet */
+@media (max-width: 1024px) {
+	.pgs-woo-gallery {
+		--pgs-thumb-size: 70px;
+	}
+	.pgs-layout-thumb-left .pgs-thumb-swiper,
+	.pgs-layout-thumb-right .pgs-thumb-swiper {
+		height: 400px;
+	}
+}
+
+/* Mobile: force the chosen mobile layout, ignore desktop layout classes */
+@media (max-width: 767px) {
+	.pgs-woo-gallery {
+		--pgs-thumb-size: 60px;
+		flex-direction: column !important;
+	}
+
+	.pgs-woo-gallery .pgs-main-wrap {
+		order: 1 !important;
+		width: 100%;
+	}
+	.pgs-woo-gallery .pgs-thumbs-wrap {
+		order: 2 !important;
+		width: 100% !important;
+		height: var(--pgs-thumb-size) !important;
+	}
+
+	/* mobile layout = normal: hide thumbs entirely */
+	.pgs-mobile-layout-normal .pgs-thumbs-wrap {
+		display: none;
+	}
+
+	/* mobile layout = thumb-top: thumbs render above main image */
+	.pgs-mobile-layout-thumb-top .pgs-thumbs-wrap {
+		order: 1 !important;
+	}
+	.pgs-mobile-layout-thumb-top .pgs-main-wrap {
+		order: 2 !important;
+	}
+
+	.pgs-main-image,
+	.pgs-main-swiper img {
+		max-height: 380px;
+	}
+
+	.pgs-main-swiper .swiper-button-next,
+	.pgs-main-swiper .swiper-button-prev {
+		width: 34px;
+		height: 34px;
+	}
+	.pgs-main-swiper .swiper-button-next svg,
+	.pgs-main-swiper .swiper-button-prev svg {
+		height: 15px;
+		width: 15px;
+	}
+}
+
+@media (max-width: 480px) {
+	.pgs-woo-gallery {
+		--pgs-thumb-size: 52px;
+		--pgs-gap: 6px;
+	}
+	.pgs-main-image,
+	.pgs-main-swiper img {
+		max-height: 300px;
+	}
+}
