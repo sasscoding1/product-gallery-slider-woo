@@ -1,5 +1,5 @@
 === Product Gallery Slider for WooCommerce ===
-Contributors: yourname
+Contributors: sasscoding1
 Tags: woocommerce, product gallery, slider, swiper, thumbnail slider
 Requires at least: 5.8
 Tested up to: 6.6
